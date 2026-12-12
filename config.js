@@ -4,8 +4,8 @@ window.BARBEARIA_CONFIG = {
   whatsappNumber: "5511927919421",
   supabaseUrl: "",
   supabaseAnonKey: "",
-  address: "",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Barbearia+MS",
+  address: "Rua Aurora Lívida, Adega do Iago",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Aurora+L%C3%ADvida%2C+Adega+do+Iago",
   fallbackSchedule: {
     // Sunday=0 ... Saturday=6. Adjust these provisional hours before publishing.
     1: { open: "09:00", close: "19:00", interval: 30 },
