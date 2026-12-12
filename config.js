@@ -8,12 +8,13 @@ window.BARBEARIA_CONFIG = {
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Aurora+L%C3%ADvida%2C+Adega+do+Iago",
   fallbackSchedule: {
     // Sunday=0 ... Saturday=6. Adjust these provisional hours before publishing.
-    1: { open: "09:00", close: "19:00", interval: 30 },
-    2: { open: "09:00", close: "19:00", interval: 30 },
-    3: { open: "09:00", close: "19:00", interval: 30 },
-    4: { open: "09:00", close: "19:00", interval: 30 },
-    5: { open: "09:00", close: "19:00", interval: 30 },
-    6: { open: "09:00", close: "17:00", interval: 30 }
+    0: { open: "13:30", close: "23:30", interval: 60 },
+    1: { open: "13:30", close: "23:30", interval: 60 },
+    2: { open: "13:30", close: "23:30", interval: 60 },
+    3: { open: "13:30", close: "23:30", interval: 60 },
+    4: { open: "13:30", close: "23:30", interval: 60 },
+    5: { open: "13:30", close: "23:30", interval: 60 },
+    6: { open: "13:30", close: "23:30", interval: 60 }
   },
   fallbackServices: [
     { id: "corte", name: "Corte", price: 35, duration_minutes: 30, category: "Serviços" },

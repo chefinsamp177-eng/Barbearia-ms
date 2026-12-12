@@ -143,7 +143,7 @@
     const form = document.querySelector("#hours-form");
     form.innerHTML = "";
     weekdays.forEach((weekday, index) => {
-      const hours = hoursByDay.get(index) || { is_open: false, opening_time: "09:00:00", closing_time: "18:00:00", slot_interval_minutes: 30 };
+      const hours = hoursByDay.get(index) || { is_open: true, opening_time: "13:30:00", closing_time: "23:30:00", slot_interval_minutes: 60 };
       const row = document.createElement("div");
       row.className = "hours-row";
       row.dataset.weekday = String(index);

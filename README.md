@@ -12,7 +12,7 @@ Sem configurar o Supabase, o formulário abre o WhatsApp com a mensagem preenchi
 
 ## Ativar disponibilidade e administração com Supabase
 
-1. Crie um projeto Supabase e execute todo o arquivo `supabase/schema.sql` no **SQL Editor**. O script cria os serviços informados, os horários iniciais (segunda a sexta, 09:00–19:00; sábado, 09:00–17:00; domingo fechado), as regras de acesso e as funções de consulta/reserva. Ajuste os dias e horários no painel depois.
+1. Crie um projeto Supabase e execute todo o arquivo `supabase/schema.sql` no **SQL Editor**. O script cria os serviços informados, os horários iniciais de todos os dias, das 13:30 às 23:30, em intervalos de uma hora, além das regras de acesso e das funções de consulta/reserva. Ajuste os dias e horários no painel depois.
 2. Em **Authentication → Users**, crie o usuário do proprietário com e-mail e senha. Não habilite cadastro público.
 3. No SQL Editor, torne esse usuário administrador, substituindo o UUID pelo `id` exibido na lista de usuários:
 
@@ -41,3 +41,5 @@ Fotos e fontes externas dependem da conexão com os respectivos provedores. O si
 ## Atualizar a tabela de serviços
 
 A tabela atual é a lista oficial de `config.js`. Para aplicar a nova lista no Supabase já configurado, execute `supabase/update-services.sql` no **SQL Editor**. A migração atualiza os serviços e preços, renomeia serviços antigos quando possível e desativa os serviços substituídos sem apagar agendamentos históricos. Projetos sem Supabase usam automaticamente a lista de `config.js`.
+
+Para aplicar imediatamente o funcionamento diário das 13:30 às 23:30 em intervalos de uma hora no Supabase já configurado, execute `supabase/update-hours.sql` no **SQL Editor**.

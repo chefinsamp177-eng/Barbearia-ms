@@ -13,9 +13,9 @@ create table if not exists public.services (
 create table if not exists public.business_hours (
   weekday smallint primary key check (weekday between 0 and 6),
   is_open boolean not null default false,
-  opening_time time not null default '09:00',
-  closing_time time not null default '18:00',
-  slot_interval_minutes integer not null default 30 check (slot_interval_minutes between 5 and 240),
+  opening_time time not null default '13:30',
+  closing_time time not null default '23:30',
+  slot_interval_minutes integer not null default 60 check (slot_interval_minutes between 5 and 240),
   check (closing_time > opening_time)
 );
 
@@ -144,13 +144,13 @@ on conflict (name) do update set
   sort_order = excluded.sort_order;
 
 insert into public.business_hours (weekday, is_open, opening_time, closing_time, slot_interval_minutes) values
-  (0, false, '09:00', '18:00', 30),
-  (1, true, '09:00', '19:00', 30),
-  (2, true, '09:00', '19:00', 30),
-  (3, true, '09:00', '19:00', 30),
-  (4, true, '09:00', '19:00', 30),
-  (5, true, '09:00', '19:00', 30),
-  (6, true, '09:00', '17:00', 30)
+  (0, true, '13:30', '23:30', 60),
+  (1, true, '13:30', '23:30', 60),
+  (2, true, '13:30', '23:30', 60),
+  (3, true, '13:30', '23:30', 60),
+  (4, true, '13:30', '23:30', 60),
+  (5, true, '13:30', '23:30', 60),
+  (6, true, '13:30', '23:30', 60)
 on conflict (weekday) do nothing;
 
 create or replace function public.get_available_slots(p_date date, p_service_id uuid)
@@ -180,7 +180,7 @@ begin
   select candidate::time
   from generate_series(
     p_date + v_hours.opening_time,
-    p_date + v_hours.closing_time - make_interval(mins => v_duration),
+    p_date + v_hours.closing_time,
     make_interval(mins => v_hours.slot_interval_minutes)
   ) as candidate
   where (p_date + candidate::time) > (now() at time zone 'America/Sao_Paulo')
@@ -241,7 +241,7 @@ begin
   where weekday = extract(dow from p_appointment_date)::smallint and is_open;
   if not found
      or p_starts_at < v_hours.opening_time
-     or p_starts_at + make_interval(mins => v_duration) > v_hours.closing_time
+     or p_starts_at > v_hours.closing_time
      or mod(extract(epoch from (p_starts_at - v_hours.opening_time))::integer / 60, v_hours.slot_interval_minutes) <> 0 then
     raise exception 'HORARIO_INDISPONIVEL';
   end if;

@@ -87,7 +87,7 @@
     const isToday = selectedDay.getFullYear() === now.getFullYear() && selectedDay.getMonth() === now.getMonth() && selectedDay.getDate() === now.getDate();
     const currentMinute = now.getHours() * 60 + now.getMinutes();
     const options = [];
-    for (let minute = open; minute + duration <= close; minute += interval) {
+    for (let minute = open; minute <= close; minute += interval) {
       if (!isToday || minute > currentMinute) {
         options.push(`${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`);
       }
