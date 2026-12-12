@@ -128,16 +128,20 @@ grant select, insert, delete on public.blocked_slots to authenticated;
 grant select on public.admin_users to authenticated;
 
 insert into public.services (name, category, price, duration_minutes, sort_order) values
-  ('Corte masculino', 'Serviços', 25.00, 30, 1),
-  ('Penteado', 'Serviços', 20.00, 30, 2),
-  ('Corte + Penteado', 'Serviços', 40.00, 45, 3),
-  ('Barba', 'Serviços', 15.00, 20, 4),
-  ('Bigode', 'Serviços', 5.00, 15, 5),
-  ('Sobrancelha', 'Serviços', 5.00, 15, 6),
-  ('Corte + Barba', 'Serviços', 35.00, 45, 7),
-  ('Plano mensal · 4 cortes', 'Planos mensais', 130.00, 30, 8),
-  ('Plano mensal · 4 cortes + 2 penteados', 'Planos mensais', 165.00, 45, 9)
-on conflict (name) do nothing;
+  ('Corte', 'Serviços', 35.00, 30, 1),
+  ('Corte com penteado', 'Serviços', 65.00, 60, 2),
+  ('Corte + sobrancelha + bigode', 'Serviços', 45.00, 45, 3),
+  ('Sobrancelha + bigode', 'Serviços', 10.00, 15, 4),
+  ('Barba', 'Serviços', 25.00, 30, 5),
+  ('Progressiva', 'Serviços', 75.00, 90, 6),
+  ('Plano com 4 cortes', 'Planos mensais', 130.00, 30, 7),
+  ('Plano com 4 cortes + 2 penteados', 'Planos mensais', 165.00, 45, 8)
+on conflict (name) do update set
+  category = excluded.category,
+  price = excluded.price,
+  duration_minutes = excluded.duration_minutes,
+  active = true,
+  sort_order = excluded.sort_order;
 
 insert into public.business_hours (weekday, is_open, opening_time, closing_time, slot_interval_minutes) values
   (0, false, '09:00', '18:00', 30),

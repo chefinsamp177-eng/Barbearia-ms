@@ -37,3 +37,7 @@ O painel também permite adicionar novos serviços. Para mudar o nome de um serv
 - **Logo:** o SVG em `assets/logo-placeholder.svg` é apenas um espaço reservado, não a logo original.
 
 Fotos e fontes externas dependem da conexão com os respectivos provedores. O site não coleta dados de pagamento.
+
+## Atualizar a tabela de serviços
+
+A tabela atual é a lista oficial de `config.js`. Para aplicar a nova lista no Supabase já configurado, execute `supabase/update-services.sql` no **SQL Editor**. A migração atualiza os serviços e preços, renomeia serviços antigos quando possível e desativa os serviços substituídos sem apagar agendamentos históricos. Projetos sem Supabase usam automaticamente a lista de `config.js`.

@@ -16,14 +16,13 @@ window.BARBEARIA_CONFIG = {
     6: { open: "09:00", close: "17:00", interval: 30 }
   },
   fallbackServices: [
-    { id: "corte-masculino", name: "Corte masculino", price: 25, duration_minutes: 30, category: "Serviços" },
-    { id: "penteado", name: "Penteado", price: 20, duration_minutes: 30, category: "Serviços" },
-    { id: "corte-penteado", name: "Corte + Penteado", price: 40, duration_minutes: 45, category: "Serviços" },
-    { id: "barba", name: "Barba", price: 15, duration_minutes: 20, category: "Serviços" },
-    { id: "bigode", name: "Bigode", price: 5, duration_minutes: 15, category: "Serviços" },
-    { id: "sobrancelha", name: "Sobrancelha", price: 5, duration_minutes: 15, category: "Serviços" },
-    { id: "corte-barba", name: "Corte + Barba", price: 35, duration_minutes: 45, category: "Serviços" },
-    { id: "plano-4-cortes", name: "Plano mensal · 4 cortes", price: 130, duration_minutes: 30, category: "Planos mensais" },
-    { id: "plano-4-cortes-penteados", name: "Plano mensal · 4 cortes + 2 penteados", price: 165, duration_minutes: 45, category: "Planos mensais" }
+    { id: "corte", name: "Corte", price: 35, duration_minutes: 30, category: "Serviços" },
+    { id: "corte-penteado", name: "Corte com penteado", price: 65, duration_minutes: 60, category: "Serviços" },
+    { id: "corte-sobrancelha-bigode", name: "Corte + sobrancelha + bigode", price: 45, duration_minutes: 45, category: "Serviços" },
+    { id: "sobrancelha-bigode", name: "Sobrancelha + bigode", price: 10, duration_minutes: 15, category: "Serviços" },
+    { id: "barba", name: "Barba", price: 25, duration_minutes: 30, category: "Serviços" },
+    { id: "progressiva", name: "Progressiva", price: 75, duration_minutes: 90, category: "Serviços" },
+    { id: "plano-4-cortes", name: "Plano com 4 cortes", price: 130, duration_minutes: 30, category: "Planos mensais" },
+    { id: "plano-4-cortes-penteados", name: "Plano com 4 cortes + 2 penteados", price: 165, duration_minutes: 45, category: "Planos mensais" }
   ]
 };
