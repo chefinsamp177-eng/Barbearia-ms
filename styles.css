@@ -31,6 +31,9 @@ img { display: block; max-width: 100%; }
 .nav-cta span { padding-left: 9px; }
 .menu-toggle { display: none; border: 0; background: none; color: var(--cream); font-size: 24px; }
 
+.logo-container { display: flex; justify-content: center; align-items: center; padding: 20px; }
+.logo-container img { width: 220px; height: 220px; object-fit: contain; display: inline-block; }
+
 .hero { min-height: 610px; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
 .hero-copy { padding: 113px 8% 74px 12.6%; align-self: center; position: relative; z-index: 1; }
 .eyebrow, .section-kicker { color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: .19em; }

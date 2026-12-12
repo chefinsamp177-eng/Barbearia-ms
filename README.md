@@ -4,7 +4,7 @@ Site responsivo para apresentação da barbearia, serviços e agendamentos pelo 
 
 ## Publicação inicial
 
-1. Substitua `assets/logo-placeholder.svg` pela logo original, mantendo o mesmo caminho e nome, ou atualize as referências em `index.html` e `admin.html`.
+1. Adicione a logo original como `logo-ms.png` na raiz do repositório. Até o arquivo ser adicionado, o site usa automaticamente `assets/logo-placeholder.svg` como fallback.
 2. Em `config.js`, revise os horários provisórios em `fallbackSchedule`, informe o endereço e atualize o link do mapa. O WhatsApp oficial já está configurado como `5511927919421`.
 3. Publique o repositório em **Settings → Pages**, escolhendo a branch `main` e a pasta raiz.
 
@@ -34,7 +34,7 @@ O painel também permite adicionar novos serviços. Para mudar o nome de um serv
 - **Horários provisórios e dados do negócio:** `config.js`.
 - **Fotos:** URLs de demonstração do Unsplash no `index.html`; substitua por imagens próprias com autorização.
 - **Avaliação exibida:** é um texto ilustrativo sinalizado no site; troque por uma avaliação real autorizada antes da publicação.
-- **Logo:** o SVG em `assets/logo-placeholder.svg` é apenas um espaço reservado, não a logo original.
+- **Logo:** `index.html` espera a imagem original em `logo-ms.png`; o SVG em `assets/logo-placeholder.svg` é apenas um espaço reservado/fallback.
 
 Fotos e fontes externas dependem da conexão com os respectivos provedores. O site não coleta dados de pagamento.
 
