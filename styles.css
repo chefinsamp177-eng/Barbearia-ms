@@ -22,7 +22,7 @@ img { display: block; max-width: 100%; }
 
 .site-header { height: 82px; padding: 0 6.3%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); position: relative; z-index: 3; background: var(--ink); }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .16em; font-weight: 600; white-space: nowrap; }
-.brand img { width: 43px; height: 43px; object-fit: cover; }
+.brand img { width: 43px; height: 43px; object-fit: contain; border-radius: 50%; }
 .brand b { color: var(--gold); font-weight: 600; }
 .main-nav { display: flex; align-items: center; gap: 34px; font-size: 11px; letter-spacing: .11em; text-transform: uppercase; }
 .main-nav a:not(.nav-cta) { color: #d3cfc6; transition: color .2s ease; }
