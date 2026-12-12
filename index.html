@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="BARBEARIA M.S. — seu estilo, nossa assinatura. Conheça nossos serviços e agende seu horário.">
+  <title>BARBEARIA M.S. — Seu estilo, nossa assinatura.</title>
+  <link rel="icon" href="assets/logo-placeholder.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Barbearia M.S. — início">
+      <img src="assets/logo-placeholder.svg" alt="Logo da Barbearia M.S.">
+      <span>BARBEARIA <b>M.S.</b></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu">☰</button>
+    <nav id="main-nav" class="main-nav" aria-label="Navegação principal">
+      <a href="#sobre">A barbearia</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a class="nav-cta" href="#agendar">Agendar horário <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> TRADIÇÃO, ATITUDE E PRECISÃO</p>
+        <h1>Seu estilo,<br><em>nossa assinatura.</em></h1>
+        <p class="hero-text">Mais que um corte. Um momento para cuidar de você e sair com a sua melhor versão.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#agendar">AGENDAR MEU HORÁRIO <span>↗</span></a>
+          <a class="text-link" href="#servicos">Conheça os serviços <span>↓</span></a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span><span>ESTILO FEITO NO DETALHE</span></div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1400&q=85" alt="Barbeiro trabalhando em um corte masculino">
+        <div class="image-caption"><span>01 / 03</span><span>EXPERIÊNCIA BARBEARIA M.S.</span></div>
+        <div class="hero-stamp">M.S.<small>BARBEARIA</small></div>
+      </div>
+      <div class="hero-index">SÃO PAULO&nbsp; · &nbsp;BRASIL</div>
+    </section>
+
+    <section class="intro section-wrap" id="sobre">
+      <div class="section-kicker">01 <span>—</span> A BARBEARIA</div>
+      <div class="intro-copy">
+        <h2>Um clássico que<br><em>combina com você.</em></h2>
+        <p>A BARBEARIA M.S. é o lugar para desacelerar, renovar o visual e se sentir em casa. Cada atendimento é feito com atenção aos detalhes, técnica e respeito ao seu estilo.</p>
+        <a class="text-link dark-link" href="#agendar">Venha conhecer <span>↗</span></a>
+      </div>
+      <div class="intro-stat"><strong>M.S.</strong><span>SEU TEMPO.<br>SEU ESTILO.</span></div>
+    </section>
+
+    <section class="services section-wrap" id="servicos">
+      <div class="section-heading">
+        <div><div class="section-kicker">02 <span>—</span> NOSSO MENU</div><h2>Serviços & <em>valores</em></h2></div>
+        <p>Escolha seu cuidado. A gente cuida do resto.</p>
+      </div>
+      <div id="service-list" class="service-grid" aria-live="polite">
+        <p class="loading-note">Carregando serviços…</p>
+      </div>
+      <p class="service-footnote">Planos mensais para manter o visual sempre em dia.</p>
+    </section>
+
+    <section class="booking" id="agendar">
+      <div class="booking-photo">
+        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1100&q=85" alt="Detalhe de um corte feito na barbearia">
+        <div class="photo-badge">BOM GOSTO<br>EM CADA DETALHE</div>
+      </div>
+      <div class="booking-content">
+        <div class="section-kicker">03 <span>—</span> RESERVE SEU MOMENTO</div>
+        <h2>Seu próximo<br><em>visual começa aqui.</em></h2>
+        <p class="booking-lead">Escolha o melhor horário. Seu pedido chega direto no nosso WhatsApp.</p>
+        <form id="booking-form">
+          <div class="form-grid">
+            <label>Seu nome<input name="name" autocomplete="name" placeholder="Como podemos te chamar?" required maxlength="80"></label>
+            <label>Seu WhatsApp<input name="phone" type="tel" autocomplete="tel" placeholder="(11) 99999-9999" required maxlength="24"></label>
+            <label class="form-wide">Serviço<select name="service" id="booking-service" required><option value="">Escolha um serviço</option></select></label>
+            <label>Data<input name="date" id="booking-date" type="date" required></label>
+            <label>Horário<select name="time" id="booking-time" required disabled><option value="">Escolha a data primeiro</option></select></label>
+            <label class="form-wide">Observações <span class="optional">(opcional)</span><textarea name="notes" rows="3" maxlength="400" placeholder="Tem alguma preferência?"></textarea></label>
+          </div>
+          <p id="booking-feedback" class="form-feedback" role="status"></p>
+          <button class="button button-gold booking-submit" type="submit">CONFIRMAR AGENDAMENTO <span>↗</span></button>
+          <p class="privacy-note">Ao continuar, seus dados serão usados somente para organizar seu atendimento.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="gallery section-wrap" id="galeria">
+      <div class="section-heading">
+        <div><div class="section-kicker">04 <span>—</span> INSPIRAÇÃO</div><h2>Nosso trabalho,<br><em>em boa companhia.</em></h2></div>
+        <p>Detalhes que fazem a diferença.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-large"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1100&q=85" alt="Acabamento detalhado em corte masculino"><figcaption>01 — PRECISÃO NO ACABAMENTO</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=85" alt="Barbeiro cuidando da barba de um cliente"><figcaption>02 — CUIDADO EM CADA CORTE</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1593702295094-aea9c2b98b49?auto=format&fit=crop&w=800&q=85" alt="Corte masculino clássico"><figcaption>03 — CLÁSSICO, DO SEU JEITO</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="quote-band" id="avaliacoes">
+      <div class="quote-mark">“</div>
+      <blockquote>“Atendimento cuidadoso, ambiente muito bom e saí com o corte exatamente do jeito que queria.”</blockquote>
+      <p>CLIENTE BARBEARIA M.S.</p>
+      <span class="quote-stars" aria-label="5 de 5 estrelas">★★★★★</span>
+      <small class="review-note">Avaliação ilustrativa — substitua por depoimentos autorizados de clientes.</small>
+    </section>
+
+    <section class="location section-wrap" id="localizacao">
+      <div class="location-copy">
+        <div class="section-kicker">05 <span>—</span> VENHA NOS VISITAR</div>
+        <h2>O próximo café<br><em>é por nossa conta.</em></h2>
+        <p>Estamos te esperando. Fale com a gente para confirmar o endereço e encontrar o melhor caminho.</p>
+        <a class="button button-outline" id="location-link" href="https://www.google.com/maps/search/?api=1&query=Barbearia+MS" target="_blank" rel="noopener">VER LOCALIZAÇÃO <span>↗</span></a>
+      </div>
+      <div class="location-card"><div class="location-monogram">M.S.</div><span>BARBEARIA M.S.</span><p id="business-address">Endereço e horários: consulte pelo WhatsApp.</p><a id="location-whatsapp" href="https://wa.me/5511927919421" target="_blank" rel="noopener">FALAR COM A BARBEARIA ↗</a><a class="instagram-link" href="https://www.instagram.com/_barbearia.m.s" target="_blank" rel="noopener" aria-label="Acesse o Instagram oficial da Barbearia M.S."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" class="instagram-dot"></circle></svg><span>INSTAGRAM</span><span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#inicio"><img src="assets/logo-placeholder.svg" alt=""><span>BARBEARIA <b>M.S.</b></span></a>
+    <p>SEU ESTILO, NOSSA ASSINATURA.</p>
+    <span>© <span id="current-year"></span> BARBEARIA M.S.</span>
+    <a href="admin.html" class="admin-link">Área administrativa</a>
+  </footer>
+  <a class="whatsapp-float" id="whatsapp-float" href="https://wa.me/5511927919421" target="_blank" rel="noopener" aria-label="Fale com a Barbearia M.S. pelo WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .14 5.35.13 11.94c0 2.1.55 4.15 1.61 5.96L0 24l6.26-1.64a11.9 11.9 0 0 0 5.82 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.51-8.42ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.23-.37a9.87 9.87 0 0 1-1.52-5.25c0-5.78 4.71-10.49 10.5-10.49a10.4 10.4 0 0 1 7.42 3.08 10.4 10.4 0 0 1 3.07 7.42c0 5.79-4.71 10.5-10.5 10.5Zm5.76-7.86c-.31-.16-1.85-.91-2.14-1.01-.29-.11-.5-.16-.71.16-.21.31-.82 1.01-1.01 1.22-.19.21-.37.23-.68.08-.31-.16-1.31-.48-2.5-1.53-.92-.82-1.54-1.84-1.72-2.15-.18-.31-.02-.48.14-.64.14-.14.31-.37.47-.56.16-.19.21-.31.31-.52.11-.21.05-.39-.03-.55-.08-.16-.71-1.71-.97-2.34-.25-.61-.51-.52-.71-.53l-.61-.01c-.21 0-.55.08-.84.39-.29.31-1.1 1.08-1.1 2.63 0 1.55 1.13 3.04 1.29 3.25.16.21 2.22 3.39 5.38 4.76.75.32 1.34.52 1.8.66.76.24 1.45.21 1.99.13.61-.09 1.85-.76 2.11-1.5.26-.74.26-1.37.18-1.5-.08-.13-.29-.21-.61-.37Z"/></svg>
+  </a>
+</body>
+</html>
